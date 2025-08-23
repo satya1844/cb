@@ -3,24 +3,45 @@
     box-sizing: border-box;
 }
 
+/* Custom text selection color */
+::selection {
+    background-color: #d4af37;
+    color: #000000;
+}
+
+::-moz-selection {
+    background-color: #d4af37;
+    color: #000000;
+}
+
 body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    background: #eef2f6; /* Lighter background */
+    font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: #0f0f0f;
+    background-image: 
+        radial-gradient(ellipse 800px 600px at 120% 200px, rgba(120, 80, 40, 0.15), transparent),
+        radial-gradient(ellipse 600px 800px at 80% 100px, rgba(200, 150, 100, 0.1), transparent),
+        radial-gradient(ellipse 400px 300px at 0% 50%, rgba(160, 110, 70, 0.12), transparent),
+        radial-gradient(ellipse 500px 400px at 90% 80%, rgba(180, 120, 80, 0.08), transparent);
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
     margin: 0;
     padding: 20px;
-    color: #1c1e21;
+    color: #ffffff;
 }
 
 .container {
-    background: white;
-    width: 400px;
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 80%;
     max-width: 100%;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 16px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
     display: flex;
     flex-direction: column;
     height: 600px;
@@ -32,8 +53,9 @@ body {
     display: flex;
     align-items: center;
     padding: 15px;
-    border-bottom: 1px solid #e5e5e5;
-    background: #f8f9fa;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(30, 30, 30, 0.8);
+    backdrop-filter: blur(10px);
 }
 /* Styling for the logo in the chat header */
 .bot-header-logo {
@@ -57,13 +79,14 @@ body {
 
 .bot-info i {
     font-size: 32px;
-    color: #007bff;
+    color: #d4af37;
 }
 
 .bot-info h3 {
     margin: 0;
     font-size: 18px;
     font-weight: 600;
+    color: #ffffff;
 }
 
 /* Chatbox */
@@ -71,7 +94,7 @@ body {
     flex-grow: 1;
     padding: 20px;
     overflow-y: auto;
-    background: #f0f2f5; /* Messenger background color */
+    background: rgba(15, 15, 15, 0.3);
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -105,24 +128,31 @@ body {
 }
 
 .message .text-bubble {
-    background: #ffffff;
+    background: rgba(40, 40, 40, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     padding: 12px 16px;
     border-radius: 20px;
     line-height: 1.4;
     word-wrap: break-word;
-    box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    color: #ffffff;
 }
 
 .message.user .text-bubble {
-    background: #007bff; /* Messenger blue */
-    color: white;
+    background: linear-gradient(135deg, #d4af37, #b8941f);
+    color: #000000;
     border-bottom-right-radius: 4px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    box-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
 }
 
 .message.bot .text-bubble {
-    background: #e5e5ea; /* Messenger grey */
-    color: #1c1e21;
+    background: rgba(50, 50, 50, 0.8);
+    color: #ffffff;
     border-bottom-left-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
 }
 
 
@@ -131,46 +161,56 @@ body {
     display: flex;
     align-items: center;
     padding: 10px 15px;
-    background: #ffffff;
-    border-top: 1px solid #e5e5e5;
+    background: rgba(30, 30, 30, 0.9);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
 }
 
 input[type="text"] {
     flex-grow: 1;
     padding: 10px 15px;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 25px;
     font-size: 15px;
-    background: #f0f2f5;
+    background: rgba(40, 40, 40, 0.8);
+    color: #ffffff;
     outline: none;
-    transition: background-color 0.3s ease;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
 }
 
 input[type="text"]:focus {
-    background: #e5e7eb;
+    background: rgba(50, 50, 50, 0.9);
+    border-color: rgba(212, 175, 55, 0.5);
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+}
+
+input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.5);
 }
 
 button {
     background: transparent;
-    color: #007bff;
+    color: #d4af37;
     border: none;
     padding: 10px;
     border-radius: 50%;
     cursor: pointer;
     font-size: 18px;
-    transition: color 0.3s ease;
+    transition: all 0.3s ease;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 button:disabled {
-    color: #c0c0c0;
+    color: rgba(255, 255, 255, 0.3);
     cursor: not-allowed;
 }
 
 button:hover:not(:disabled) {
-    color: #0056b3;
+    color: #b8941f;
+    background: rgba(212, 175, 55, 0.1);
 }
 
 .logo{
@@ -178,4 +218,147 @@ button:hover:not(:disabled) {
     height: 40px;
     object-fit: cover;
     border-radius: 50%;
+}
+
+/* Text formatting styles for bot messages */
+.message.bot .text-bubble p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.message.bot .text-bubble p:first-child {
+    margin-top: 0;
+}
+
+.message.bot .text-bubble p:last-child {
+    margin-bottom: 0;
+}
+
+.message.bot .text-bubble strong {
+    font-weight: 600;
+    color: #f0f0f0;
+}
+
+.message.bot .text-bubble em {
+    font-style: italic;
+    color: #e0e0e0;
+}
+
+.message.bot .text-bubble .code-block {
+    display: block;
+    background: rgba(20, 20, 20, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 8px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #d4af37;
+    white-space: pre-wrap;
+    overflow-x: auto;
+}
+
+.message.bot .text-bubble .inline-code {
+    background: rgba(30, 30, 30, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #d4af37;
+}
+
+.message.bot .text-bubble ul,
+.message.bot .text-bubble ol {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.message.bot .text-bubble li {
+    margin: 4px 0;
+    line-height: 1.4;
+}
+
+.message.bot .text-bubble ul li {
+    list-style-type: disc;
+}
+
+.message.bot .text-bubble ol li {
+    list-style-type: decimal;
+}
+
+/* Selection popup styles */
+.selection-popup {
+    position: fixed;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.2s ease-in-out;
+    pointer-events: none;
+}
+
+.selection-popup.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+.popup-content {
+    background: rgba(30, 30, 30, 0.95);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+    min-width: 200px;
+}
+
+.popup-text {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.popup-btn {
+    background: rgba(212, 175, 55, 0.2);
+    color: #d4af37;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.popup-btn:hover {
+    background: rgba(212, 175, 55, 0.3);
+    border-color: rgba(212, 175, 55, 0.5);
+    transform: translateY(-1px);
+}
+
+.popup-close {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 4px 8px;
+    min-width: auto;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.popup-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
 }
